@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Budgets</h2>
+
+<div class="row">
+  {% for cat in budget_limits.keys() %}
+  <div class="col-md-4 mb-3">
+    <div class="card p-3 shadow-sm">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5>{{ cat }}</h5>
+        {% set percent = (spent[cat] / budget_limits[cat] * 100) if budget_limits[cat] > 0 else 0 %}
+        <span>{{ percent|round(1) }}%</span>
+      </div>
+      <div class="progress mb-2" style="height: 20px;">
+        <div class="progress-bar" role="progressbar" style="width: {{ percent }}%;" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <p class="mb-0 text-muted">
+        Spent: ${{ "%.2f"|format(spent[cat]|default(0)) }} / Budget: ${{ "%.2f"|format(budget_limits[cat]) }}<br>
+        Remaining: ${{ "%.2f"|format(remaining[cat]|default(0)) }}
+      </p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Edit Transaction</h2>
+
+<div class="card p-4 shadow-sm">
+  <form method="POST">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Description</label>
+        <input type="text" name="description" class="form-control" value="{{ t.description }}" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Amount ($)</label>
+        <input type="number" step="0.01" name="amount" class="form-control" value="{{ t.amount }}" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Category</label>
+        <select name="category" class="form-select" required>
+          {% for cat in ["Income","Rent","Food","Transport","Entertainment","Other"] %}
+            <option value="{{ cat }}" {% if t.category==cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Date</label>
+        <input type="date" name="date" class="form-control" value="{{ t.date }}" required>
+      </div>
+      <div class="col-md-1 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Save</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

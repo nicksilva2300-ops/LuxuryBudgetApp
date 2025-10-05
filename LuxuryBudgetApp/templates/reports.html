@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Monthly Reports</h2>
+
+<div class="card p-3 mb-4">
+    <canvas id="monthlyChart"></canvas>
+</div>
+
+<script>
+const ctx = document.getElementById('monthlyChart').getContext('2d');
+const monthlyChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [{% for m in months %}'{{ m }}',{% endfor %}],
+        datasets: [
+            { label: 'Income', data: [{% for v in income_data %}{{ v }},{% endfor %}], backgroundColor: 'rgba(40, 167, 69, 0.7)' },
+            { label: 'Expenses', data: [{% for v in expense_data %}{{ v }},{% endfor %}], backgroundColor: 'rgba(220, 53, 69, 0.7)' }
+        ]
+    },
+    options: { responsive: true }
+});
+</script>
+
+{% endblock %}
